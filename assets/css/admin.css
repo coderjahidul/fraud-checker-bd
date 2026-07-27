@@ -1,0 +1,423 @@
+/**
+ * Fraud Checker BD — Admin styles
+ */
+
+.fcbd-settings-wrap .fcbd-courier-fields {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	padding: 12px 16px;
+	max-width: 520px;
+}
+
+.fcbd-metabox {
+	font-size: 13px;
+}
+
+.fcbd-metabox .fcbd-field {
+	margin-bottom: 10px;
+}
+
+.fcbd-metabox .fcbd-field label {
+	display: block;
+	margin-bottom: 4px;
+}
+
+.fcbd-metabox .fcbd-actions {
+	display: flex;
+	gap: 6px;
+	flex-wrap: wrap;
+	margin-bottom: 10px;
+}
+
+.fcbd-metabox .fcbd-status {
+	min-height: 18px;
+	margin-bottom: 8px;
+	color: #646970;
+}
+
+.fcbd-metabox .fcbd-status.is-error {
+	color: #b32d2e;
+}
+
+.fcbd-metabox .fcbd-status.is-loading {
+	color: #2271b1;
+}
+
+.fcbd-results {
+	border-top: 1px solid #dcdcde;
+	padding-top: 10px;
+}
+
+.fcbd-aggregate {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.fcbd-stat {
+	background: #f6f7f7;
+	border-left: 3px solid #2271b1;
+	padding: 8px 10px;
+}
+
+.fcbd-stat.success {
+	border-left-color: #00a32a;
+}
+
+.fcbd-stat.cancel {
+	border-left-color: #d63638;
+}
+
+.fcbd-stat .fcbd-stat-label {
+	display: block;
+	font-size: 11px;
+	color: #646970;
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+}
+
+.fcbd-stat .fcbd-stat-value {
+	display: block;
+	font-size: 16px;
+	font-weight: 600;
+	margin-top: 2px;
+	color: #1d2327;
+}
+
+.fcbd-courier-breakdown {
+	margin-top: 4px;
+}
+
+.fcbd-courier-breakdown h4 {
+	margin: 0 0 8px;
+	font-size: 12px;
+	text-transform: uppercase;
+	color: #646970;
+}
+
+.fcbd-courier-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 8px;
+	padding: 6px 0;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.fcbd-courier-row:last-child {
+	border-bottom: 0;
+}
+
+.fcbd-courier-name {
+	font-weight: 600;
+	text-transform: capitalize;
+}
+
+.fcbd-courier-meta {
+	text-align: right;
+	font-size: 12px;
+	color: #50575e;
+	line-height: 1.4;
+}
+
+.fcbd-courier-error {
+	color: #b32d2e;
+	font-size: 12px;
+}
+
+.fcbd-cache-badge {
+	display: inline-block;
+	margin-top: 8px;
+	padding: 2px 6px;
+	background: #f0f6fc;
+	color: #2271b1;
+	font-size: 11px;
+	border-radius: 2px;
+}
+
+.fcbd-ratio-bar {
+	height: 6px;
+	background: #d63638;
+	border-radius: 3px;
+	overflow: hidden;
+	margin: 8px 0 12px;
+}
+
+.fcbd-ratio-bar > span {
+	display: block;
+	height: 100%;
+	background: #00a32a;
+}
+
+/* Orders list — Parcel Ratio column */
+.column-fcbd_parcel_ratio {
+	width: 110px;
+}
+
+.fcbd-list-ratio {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 6px;
+}
+
+.fcbd-ratio-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 4px 10px;
+	border: none;
+	border-radius: 4px;
+	background: #f59e0b;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+	cursor: pointer;
+	box-shadow: none;
+}
+
+.fcbd-ratio-btn:hover,
+.fcbd-ratio-btn:focus {
+	background: #d97706;
+	color: #fff;
+}
+
+.fcbd-ratio-btn:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.fcbd-ratio-btn .dashicons {
+	font-size: 14px;
+	width: 14px;
+	height: 14px;
+	line-height: 1;
+}
+
+.fcbd-ratio-badge {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 3px;
+	font-size: 12px;
+	font-weight: 700;
+	color: #fff;
+}
+
+.fcbd-ratio-badge.fcbd-ratio-good {
+	background: #00a32a;
+}
+
+.fcbd-ratio-badge.fcbd-ratio-warn {
+	background: #dba617;
+}
+
+.fcbd-ratio-badge.fcbd-ratio-bad {
+	background: #d63638;
+}
+
+/* Ratio modal — Customer Parcel Ratio popup */
+.fcbd-ratio-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 100100;
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	padding: 40px 16px;
+	overflow: auto;
+}
+
+.fcbd-ratio-modal__backdrop {
+	position: fixed;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.45);
+}
+
+.fcbd-ratio-modal__dialog {
+	position: relative;
+	z-index: 1;
+	width: min(720px, 100%);
+	max-height: calc(100vh - 80px);
+	margin: 0 auto;
+	background: #fff;
+	border-radius: 8px;
+	box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+	overflow: auto;
+	display: flex;
+	flex-direction: column;
+}
+
+.fcbd-ratio-modal__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 16px 20px;
+	border-bottom: 1px solid #e2e4e7;
+	flex-shrink: 0;
+}
+
+.fcbd-ratio-modal__header h2 {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 600;
+	color: #50575e;
+}
+
+.fcbd-ratio-modal__close {
+	border: 0;
+	background: transparent;
+	font-size: 22px;
+	line-height: 1;
+	cursor: pointer;
+	color: #646970;
+	padding: 0 4px;
+}
+
+.fcbd-ratio-modal__close:hover {
+	color: #1d2327;
+}
+
+.fcbd-ratio-modal__body {
+	padding: 16px 20px 8px;
+	flex: 1 1 auto;
+}
+
+.fcbd-ratio-modal__meta {
+	margin-bottom: 16px;
+}
+
+.fcbd-ratio-modal__meta p {
+	margin: 0 0 6px;
+	font-size: 14px;
+	color: #2c3338;
+	line-height: 1.5;
+}
+
+.fcbd-ratio-modal__meta p:last-child {
+	margin-bottom: 0;
+}
+
+.fcbd-ratio-modal__meta strong {
+	font-weight: 700;
+	color: #1d2327;
+}
+
+.fcbd-ratio-modal .fcbd-status {
+	min-height: 18px;
+	margin-bottom: 10px;
+	color: #646970;
+	font-size: 13px;
+}
+
+.fcbd-ratio-modal .fcbd-status.is-error {
+	color: #b32d2e;
+}
+
+.fcbd-ratio-modal .fcbd-status.is-loading {
+	color: #2271b1;
+}
+
+.fcbd-ratio-modal .fcbd-results {
+	border-top: 0;
+	padding-top: 0;
+}
+
+.fcbd-popup-cards {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 12px;
+	margin-bottom: 18px;
+}
+
+.fcbd-popup-card {
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	padding: 14px 10px;
+	text-align: center;
+	background: #fff;
+}
+
+.fcbd-popup-card__label {
+	display: block;
+	font-size: 13px;
+	color: #50575e;
+	margin-bottom: 8px;
+}
+
+.fcbd-popup-card__value {
+	display: block;
+	font-size: 20px;
+	font-weight: 700;
+	color: #1d2327;
+	line-height: 1.2;
+}
+
+.fcbd-popup-card__value.is-success {
+	color: #00a32a;
+}
+
+.fcbd-popup-card__value.is-cancel {
+	color: #d63638;
+}
+
+.fcbd-popup-table-wrap {
+	overflow-x: auto;
+	margin-bottom: 4px;
+}
+
+.fcbd-popup-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 13px;
+}
+
+.fcbd-popup-table th,
+.fcbd-popup-table td {
+	border: 1px solid #dcdcde;
+	padding: 10px 12px;
+	text-align: left;
+	vertical-align: middle;
+}
+
+.fcbd-popup-table th {
+	font-weight: 700;
+	color: #1d2327;
+	background: #fff;
+}
+
+.fcbd-popup-table td {
+	color: #2c3338;
+}
+
+.fcbd-popup-table .fcbd-courier-muted {
+	color: #8c8f94;
+	font-style: italic;
+}
+
+.fcbd-ratio-modal__footer {
+	display: flex;
+	justify-content: flex-end;
+	padding: 12px 20px 16px;
+	flex-shrink: 0;
+}
+
+.fcbd-ratio-modal__footer .button-primary {
+	min-width: 80px;
+	text-align: center;
+}
+
+@media (max-width: 640px) {
+	.fcbd-popup-cards {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.fcbd-ratio-modal {
+		padding: 16px;
+	}
+
+	.fcbd-ratio-modal__dialog {
+		max-height: calc(100vh - 32px);
+	}
+}

@@ -1,0 +1,6 @@
+# Fraud Checker BD
+/vendor/
+/node_modules/
+.DS_Store
+*.log
+composer.lock

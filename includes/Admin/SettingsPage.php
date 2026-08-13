@@ -148,7 +148,7 @@ class SettingsPage {
 			$output[ $courier ]['enabled']  = ! empty( $block['enabled'] ) ? '1' : '0';
 			$output[ $courier ]['user']     = isset( $block['user'] ) ? sanitize_text_field( $block['user'] ) : '';
 			if ( isset( $block['password'] ) && '' !== $block['password'] ) {
-				$output[ $courier ]['password'] = sanitize_text_field( $block['password'] );
+				$output[ $courier ]['password'] = $this->sanitize_secret( $block['password'] );
 			}
 		}
 
@@ -157,11 +157,25 @@ class SettingsPage {
 			$output[ $courier ]['enabled'] = ! empty( $block['enabled'] ) ? '1' : '0';
 			$output[ $courier ]['phone']   = isset( $block['phone'] ) ? sanitize_text_field( $block['phone'] ) : '';
 			if ( isset( $block['password'] ) && '' !== $block['password'] ) {
-				$output[ $courier ]['password'] = sanitize_text_field( $block['password'] );
+				$output[ $courier ]['password'] = $this->sanitize_secret( $block['password'] );
 			}
 		}
 
 		return $output;
+	}
+
+	/**
+	 * Sanitize a credential secret without stripping special characters.
+	 *
+	 * @param mixed $value Raw password.
+	 * @return string
+	 */
+	protected function sanitize_secret( $value ) {
+		if ( ! is_string( $value ) ) {
+			return '';
+		}
+
+		return str_replace( array( "\0", "\r", "\n" ), '', $value );
 	}
 
 	/**
@@ -241,14 +255,20 @@ class SettingsPage {
 
 		$has_password = ! empty( $cfg['password'] );
 		printf(
-			'<label>%1$s<br/><input type="password" class="regular-text" name="%2$s[%3$s][password]" value="" placeholder="%4$s" autocomplete="new-password" /></label>',
+			'<label>%1$s<br/><input type="password" class="regular-text" name="%2$s[%3$s][password]" value="%4$s" placeholder="%5$s" autocomplete="new-password" /></label>',
 			esc_html__( 'Password', 'fraud-checker-bd' ),
 			esc_attr( $option ),
 			esc_attr( $courier ),
-			$has_password
-				? esc_attr__( '•••••••• (leave blank to keep current)', 'fraud-checker-bd' )
-				: esc_attr__( 'Enter password', 'fraud-checker-bd' )
+			esc_attr( $cfg['password'] ?? '' ),
+			esc_attr__( 'Enter password', 'fraud-checker-bd' )
 		);
+
+		if ( $has_password ) {
+			printf(
+				'<p class="description">%s</p>',
+				esc_html__( 'Password is saved. Re-enter only if you want to change it.', 'fraud-checker-bd' )
+			);
+		}
 
 		echo '</fieldset>';
 	}
